@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- SPDX-FileCopyrightText: 2026 Alexa Cristina (MapTheClouds)
+     SPDX-License-Identifier: MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>maplibre-three-models demo</title>
+    <style>
+      html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, sans-serif; color: #1d1d1d; }
+      #map { position: absolute; inset: 0; }
+      .panel {
+        position: absolute; top: 12px; left: 12px; width: min(300px, calc(100% - 24px)); max-height: calc(100% - 24px);
+        overflow: auto; box-sizing: border-box; padding: 12px 14px; background: #ffffff; border-radius: 6px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+      }
+      .panel h1 { font-size: 16px; margin: 0 0 6px; }
+      .panel p { margin: 0 0 8px; }
+      .panel ul { list-style: none; margin: 0 0 8px; padding: 0; }
+      .panel li { margin: 2px 0; }
+      .panel button {
+        font: inherit; color: #1d1d1d; background: #f2f2f2; border: 1px solid #767676; border-radius: 4px;
+        padding: 4px 8px; cursor: pointer; text-align: left; width: 100%;
+      }
+      .panel button:hover { background: #e4e4e4; }
+      .panel button:focus-visible, .panel input:focus-visible { outline: 3px solid #0b57d0; outline-offset: 2px; }
+      .row { display: flex; gap: 8px; align-items: center; margin: 6px 0; }
+      .row button { width: auto; }
+      #picked { min-height: 1.4em; font-weight: 600; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    </style>
+  </head>
+  <body>
+    <div id="map" role="region" aria-label="Map with 3D models"></div>
+    <section class="panel" aria-labelledby="title">
+      <h1 id="title">3D models on the map</h1>
+      <p>Click a model on the map, or pick one from the list.</p>
+      <p id="picked" aria-live="polite">Nothing selected yet.</p>
+      <h2 class="sr-only">Models</h2>
+      <ul id="list"></ul>
+      <div class="row">
+        <input type="checkbox" id="still" />
+        <label for="still">Pause animations</label>
+      </div>
+      <div class="row">
+        <button type="button" id="projection" aria-pressed="false">Show as globe</button>
+      </div>
+      <p id="status" aria-live="polite">Loading the terrain...</p>
+    </section>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "name": "@orizont3d/maplibre-three-models",
+  "version": "0.1.0",
+  "description": "glTF / GLB models and Three.js objects placed at lng/lat on a MapLibre map, at true meter scale, seated on the terrain, with picking, instancing and deterministic animation.",
+  "keywords": [
+    "maplibre",
+    "maplibre-gl",
+    "three",
+    "threejs",
+    "gltf",
+    "glb",
+    "3d",
+    "models",
+    "custom-layer",
+    "terrain",
+    "map",
+    "gis",
+    "webgl",
+    "orizont"
+  ],
+  "homepage": "https://orizont3d.github.io/maplibre-three-models/",
+  "bugs": {
+    "url": "https://github.com/orizont3d/maplibre-three-models/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orizont3d/maplibre-three-models.git"
+  },
+  "license": "MIT",
+  "author": "Alexa Cristina (MapTheClouds)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "THIRD_PARTY.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "node demo/make-glb.mjs && vite demo",
+    "demo:build": "node demo/make-glb.mjs && vite build demo"
+  },
+  "peerDependencies": {
+    "maplibre-gl": ">=5 <7",
+    "three": ">=0.170"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/three": "^0.186.0",
+    "maplibre-gl": "^6.22.0",
+    "three": "^0.186.1",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^5.1.2"
+  }
+}

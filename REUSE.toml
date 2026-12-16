@@ -1,0 +1,11 @@
+version = 1
+SPDX-PackageName = "@orizont3d/maplibre-three-models"
+SPDX-PackageSupplier = "Alexa Cristina (MapTheClouds) <alexa@maptheclouds.com>"
+SPDX-PackageDownloadLocation = "https://github.com/orizont3d/maplibre-three-models"
+
+# Files that cannot carry a comment header (JSON, Markdown, configuration, generated assets).
+[[annotations]]
+path = ["**/*.md", "**/*.json", "**/*.yml", "**/*.yaml", ".gitignore", ".npmrc", "LICENSE", "**/*.glb"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Alexa Cristina (MapTheClouds)"
+SPDX-License-Identifier = "MIT"
